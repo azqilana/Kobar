@@ -1,0 +1,26 @@
+{
+    "name": "kobar/framework",
+    "description": "Kobar — PHP framework dengan syntax mirip JSX. Build HTML, CSS, dan JS langsung dari PHP.",
+    "type": "library",
+    "keywords": ["php", "framework", "html-builder", "css-builder", "jsx", "server-side"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kobar",
+            "email": "hello@kobar.dev"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kobar\\Core\\": "core/"
+        },
+        "files": [
+            "helpers.php"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
