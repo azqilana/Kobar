@@ -1,124 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Kobar — DOM Framework untuk Manusia</title>
-<link rel="icon" type="image/png" href="./logo.png"/>
-<link rel="stylesheet" href="./index.css"/>
-</head>
-<body>
-
-<!-- NAVBAR -->
-<nav>
-  <a class="nav-logo" href="#">
-    <img src="./logo.png" alt="Kobar Logo"/>
-    <span class="nav-logo-text">Ko<span>bar</span></span>
-  </a>
-  <div class="nav-links">
-    <a href="#kenapa">Tentang</a>
-    <a href="#showcase">Demo</a>
-    <a href="#dsl">DSL</a>
-    <a href="#install">Install</a>
-    <a href="https://github.com/azqilana/kobar" target="_blank">GitHub</a>
-  </div>
-  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="nav-mobile" id="nav-mobile">
-  <a href="#kenapa" onclick="closeMenu()">Tentang</a>
-  <a href="#showcase" onclick="closeMenu()">Demo</a>
-  <a href="#dsl" onclick="closeMenu()">DSL</a>
-  <a href="#install" onclick="closeMenu()">Install</a>
-  <a href="https://github.com/azqilana/kobar" target="_blank" onclick="closeMenu()">GitHub</a>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <img class="hero-logo" src="./logo.png" alt="Kobar"/>
-  <div class="hero-badge">🔥 v0.1.7 — Sekarang Tersedia</div>
-  <h1><span class="fire">Kobar</span></h1>
-  <p class="hero-sub">Framework DOM JavaScript yang bisa dibaca seperti kalimat manusia. Tanpa build tool. Tanpa boilerplate. Langsung jalan.</p>
-  <div class="hero-cta">
-    <a href="#install" class="btn btn-hitam">Mulai Sekarang →</a>
-    <a href="#showcase" class="btn btn-putih">Lihat Demo</a>
-  </div>
-</section>
-
-<!-- INSTALL BAR -->
-<div class="install-bar">
-  <span class="install-label">Install via</span>
-  <div class="install-code" onclick="copyInstall('npx create-kobar nama-project')">npx create-kobar nama-project</div>
-  <span class="install-atau">— atau —</span>
-  <div class="install-code" onclick="copyInstall('pnpm create kobar')">pnpm create kobar</div>
-</div>
-
-<!-- KENAPA KOBAR -->
-<section class="kenapa" id="kenapa">
-  <div class="container">
-    <span class="section-eye" style="background:var(--merah);color:#fff;">Tentang Kobar</span>
-    <h2 class="section-title">Kode yang bisa dibaca,<br>bukan ditebak.</h2>
-    <p class="section-desc">Kobar bukan sekadar library — ini cara baru nulis JavaScript DOM. Setiap method dirancang agar bisa dibaca seperti instruksi biasa.</p>
-
-    <div class="fitur-grid">
-      <div class="fitur-card">
-        <span class="fitur-icon">🧠</span>
-        <h3>Proxy-Powered DSL</h3>
-        <p>Method name otomatis diparse jadi aksi DOM. Tidak perlu hafal API — cukup tulis apa yang kamu mau.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kobar — DOM Framework untuk Manusia</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a class="nav-logo" href="#">
+        <img src="./logo.png" alt="Kobar Logo" />
+        <span class="nav-logo-text">Ko<span>bar</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#kenapa">Tentang</a>
+        <a href="#showcase">Demo</a>
+        <a href="#dsl">DSL</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/azqilana/kobar" target="_blank">GitHub</a>
       </div>
-      <div class="fitur-card">
-        <span class="fitur-icon">👁️</span>
-        <h3>Observer System</h3>
-        <p>Elemen belum ada di DOM? Tidak masalah. Aksi masuk antrian, dijalankan otomatis begitu elemen muncul.</p>
-      </div>
-      <div class="fitur-card">
-        <span class="fitur-icon">🧩</span>
-        <h3>Component Loader</h3>
-        <p>Load HTML component secara async dan inject data ke template dengan satu perintah.</p>
-      </div>
-      <div class="fitur-card">
-        <span class="fitur-icon">🗺️</span>
-        <h3>Built-in Router</h3>
-        <p>SPA routing dengan konfigurasi JSON. Tidak perlu setup apapun — tinggal isi route.json.</p>
-      </div>
-      <div class="fitur-card">
-        <span class="fitur-icon">⛓️</span>
-        <h3>Full Chainable</h3>
-        <p>Hampir semua method bisa di-chain. Tulis logic panjang dalam satu ekspresi yang tetap rapi.</p>
-      </div>
-      <div class="fitur-card">
-        <span class="fitur-icon">🪶</span>
-        <h3>Zero Dependency</h3>
-        <p>Tidak ada npm install yang panjang. Tidak ada node_modules 300MB. Satu file, langsung jalan.</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
 
-<!-- CODE SHOWCASE -->
-<section class="showcase" id="showcase">
-  <div class="container">
-    <span class="section-eye">Demo Kode</span>
-    <h2 class="section-title">Lihat bedanya.</h2>
-    <p class="section-desc">Kode yang sama, cara baca yang jauh berbeda.</p>
-
-    <div class="code-tabs">
-      <button class="code-tab active" onclick="showTab('dom')">🧩 DOM</button>
-      <button class="code-tab" onclick="showTab('form')">📋 Form</button>
-      <button class="code-tab" onclick="showTab('traversal')">🗺️ Traversal</button>
-      <button class="code-tab" onclick="showTab('component')">🧱 Component</button>
+    <!-- MOBILE MENU -->
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="#kenapa" onclick="closeMenu()">Tentang</a>
+      <a href="#showcase" onclick="closeMenu()">Demo</a>
+      <a href="#dsl" onclick="closeMenu()">DSL</a>
+      <a href="#install" onclick="closeMenu()">Install</a>
+      <a
+        href="https://github.com/azqilana/kobar"
+        target="_blank"
+        onclick="closeMenu()"
+        >GitHub</a
+      >
     </div>
 
-    <div class="code-panel active" id="tab-dom">
-      <div class="code-block">
-        <div class="code-header">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-filename">logicberanda.js</span>
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-logo" src="./logo.png" alt="Kobar" />
+      <div class="hero-badge">🔥 v0.1.7 — Sekarang Tersedia</div>
+      <h1><span class="fire">Kobar</span></h1>
+      <p class="hero-sub">
+        Framework DOM JavaScript yang bisa dibaca seperti kalimat manusia. Tanpa
+        build tool. Tanpa boilerplate. Langsung jalan.
+      </p>
+      <div class="hero-cta">
+        <a href="#install" class="btn btn-hitam">Mulai Sekarang →</a>
+        <a href="#showcase" class="btn btn-putih">Lihat Demo</a>
+      </div>
+    </section>
+
+    <!-- INSTALL BAR -->
+    <div class="install-bar">
+      <span class="install-label">Install via</span>
+      <div
+        class="install-code"
+        onclick="copyInstall('npx create-kobar nama-project')"
+      >
+        npx create-kobar nama-project
+      </div>
+      <span class="install-atau">— atau —</span>
+      <div class="install-code" onclick="copyInstall('pnpm create kobar')">
+        pnpm create kobar
+      </div>
+    </div>
+
+    <!-- KENAPA KOBAR -->
+    <section class="kenapa" id="kenapa">
+      <div class="container">
+        <span class="section-eye" style="background: var(--merah); color: #fff"
+          >Tentang Kobar</span
+        >
+        <h2 class="section-title">
+          Kode yang bisa dibaca,<br />bukan ditebak.
+        </h2>
+        <p class="section-desc">
+          Kobar bukan sekadar library — ini cara baru nulis JavaScript DOM.
+          Setiap method dirancang agar bisa dibaca seperti instruksi biasa.
+        </p>
+
+        <div class="fitur-grid">
+          <div class="fitur-card">
+            <span class="fitur-icon">🧠</span>
+            <h3>Proxy-Powered DSL</h3>
+            <p>
+              Method name otomatis diparse jadi aksi DOM. Tidak perlu hafal API
+              — cukup tulis apa yang kamu mau.
+            </p>
+          </div>
+          <div class="fitur-card">
+            <span class="fitur-icon">👁️</span>
+            <h3>Observer System</h3>
+            <p>
+              Elemen belum ada di DOM? Tidak masalah. Aksi masuk antrian,
+              dijalankan otomatis begitu elemen muncul.
+            </p>
+          </div>
+          <div class="fitur-card">
+            <span class="fitur-icon">🧩</span>
+            <h3>Component Loader</h3>
+            <p>
+              Load HTML component secara async dan inject data ke template
+              dengan satu perintah.
+            </p>
+          </div>
+          <div class="fitur-card">
+            <span class="fitur-icon">🗺️</span>
+            <h3>Built-in Router</h3>
+            <p>
+              SPA routing dengan konfigurasi JSON. Tidak perlu setup apapun —
+              tinggal isi route.json.
+            </p>
+          </div>
+          <div class="fitur-card">
+            <span class="fitur-icon">⛓️</span>
+            <h3>Full Chainable</h3>
+            <p>
+              Hampir semua method bisa di-chain. Tulis logic panjang dalam satu
+              ekspresi yang tetap rapi.
+            </p>
+          </div>
+          <div class="fitur-card">
+            <span class="fitur-icon">🪶</span>
+            <h3>Zero Dependency</h3>
+            <p>
+              Tidak ada npm install yang panjang. Tidak ada node_modules 300MB.
+              Satu file, langsung jalan.
+            </p>
+          </div>
         </div>
-        <pre><span class="c-cm">// ✅ Dengan Kobar</span>
+      </div>
+    </section>
+
+    <!-- CODE SHOWCASE -->
+    <section class="showcase" id="showcase">
+      <div class="container">
+        <span class="section-eye">Demo Kode</span>
+        <h2 class="section-title">Lihat bedanya.</h2>
+        <p class="section-desc">Kode yang sama, cara baca yang jauh berbeda.</p>
+
+        <div class="code-tabs">
+          <button class="code-tab active" onclick="showTab('dom')">
+            🧩 DOM
+          </button>
+          <button class="code-tab" onclick="showTab('form')">📋 Form</button>
+          <button class="code-tab" onclick="showTab('traversal')">
+            🗺️ Traversal
+          </button>
+          <button class="code-tab" onclick="showTab('component')">
+            🧱 Component
+          </button>
+        </div>
+
+        <div class="code-panel active" id="tab-dom">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="code-filename">logicberanda.js</span>
+            </div>
+            <pre><span class="c-cm">// ✅ Dengan Kobar</span>
 <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#btn"</span>)
   .<span class="c-acc">onTheClassActive</span>()
   .<span class="c-acc">onTheStyleColorItsWhite</span>()
@@ -131,16 +178,18 @@ btn.classList.<span class="c-fn">add</span>(<span class="c-str">"active"</span>)
 btn.style.color = <span class="c-str">"white"</span>;
 btn.style.backgroundColor = <span class="c-str">"blue"</span>;
 btn.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, handleClick);</pre>
-      </div>
-    </div>
-
-    <div class="code-panel" id="tab-form">
-      <div class="code-block">
-        <div class="code-header">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-filename">logicberanda.js</span>
+          </div>
         </div>
-        <pre><span class="c-cm">// Ambil nilai, cek kosong, serialize</span>
+
+        <div class="code-panel" id="tab-form">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="code-filename">logicberanda.js</span>
+            </div>
+            <pre><span class="c-cm">// Ambil nilai, cek kosong, serialize</span>
 <span class="c-kw">const</span> nama = <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#nama"</span>).<span class="c-acc">getValue</span>();
 
 <span class="c-kw">if</span> (<span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#nama"</span>).<span class="c-acc">checkIfEmpty</span>()) {
@@ -152,16 +201,18 @@ btn.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span
 <span class="c-cm">// Serialize semua input dalam form</span>
 <span class="c-kw">const</span> data = <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#form"</span>).<span class="c-acc">serializeIt</span>();
 <span class="c-cm">// → { nama: "...", email: "...", role: "..." }</span></pre>
-      </div>
-    </div>
-
-    <div class="code-panel" id="tab-traversal">
-      <div class="code-block">
-        <div class="code-header">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-filename">logicberanda.js</span>
+          </div>
         </div>
-        <pre><span class="c-cm">// Navigasi DOM — langsung chain</span>
+
+        <div class="code-panel" id="tab-traversal">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="code-filename">logicberanda.js</span>
+            </div>
+            <pre><span class="c-cm">// Navigasi DOM — langsung chain</span>
 <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#item"</span>)
   .<span class="c-acc">goToParent</span>()
   .<span class="c-acc">onTheClassHighlight</span>();
@@ -175,16 +226,18 @@ btn.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span
 <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#list"</span>)
   .<span class="c-acc">goToChildren</span>()
   .<span class="c-acc">onTheClassVisible</span>();</pre>
-      </div>
-    </div>
-
-    <div class="code-panel" id="tab-component">
-      <div class="code-block">
-        <div class="code-header">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-filename">logicberanda.js</span>
+          </div>
         </div>
-        <pre><span class="c-cm">// Load & render component dengan data</span>
+
+        <div class="code-panel" id="tab-component">
+          <div class="code-block">
+            <div class="code-header">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="code-filename">logicberanda.js</span>
+            </div>
+            <pre><span class="c-cm">// Load & render component dengan data</span>
 <span class="c-kw">const</span> { kartuProfil } = <span class="c-kw">await</span> <span class="c-fn">Kobar</span>.<span class="c-acc">useComponentFromKartu</span>();
 
 <span class="c-kw">const</span> html = <span class="c-kw">await</span> kartuProfil.<span class="c-acc">data</span>({
@@ -195,113 +248,155 @@ btn.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span
 
 <span class="c-fn">Kobar</span>.<span class="c-acc">getElement</span>(<span class="c-str">"#kontainer"</span>)
   .<span class="c-acc">onTheHtml</span>(html);</pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DSL CHEATSHEET -->
-<section class="dsl" id="dsl">
-  <div class="container">
-    <span class="section-eye">DSL Cheatsheet</span>
-    <h2 class="section-title">Semua yang bisa kamu tulis.</h2>
-    <p class="section-desc">Setiap prefix punya makna. Baca kodenya — kamu langsung tahu apa yang terjadi.</p>
-
-    <div class="dsl-grid">
-      <div class="dsl-item">
-        <span class="dsl-label biru">onThe — Set / Tambah</span>
-        <code>.onTheClassActive()<br>.onTheStyleColorItsRed()<br>.onTheAttrDisabled()<br>.onTheTextHello()<br>.onTheClick(fn)</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label merah">offThe — Hapus</span>
-        <code>.offTheClassActive()<br>.offTheStyleColor()<br>.offTheAttrDisabled()<br>.offTheText()<br>.offTheClick(fn)</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label orange">toggleThe — Bolak-balik</span>
-        <code>.toggleTheClassOpen()<br>.toggleTheClassOpenWithClose()<br>.toggleTheStyleColorItsBlueWithRed()<br>.toggleTheTextOnWithOff()</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label hijau">checkThe — Cek boolean</span>
-        <code>.checkTheClassActive()<br>.checkTheStyleColorItsRed()<br>.checkTheAttrDisabled()<br>.checkTheTextHello()</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label biru">Traversal</span>
-        <code>.goToParent()<br>.goToNext() / .goToPrev()<br>.goToChildren(index?)<br>.goToSiblings(index?)<br>.goToClosest(".modal")</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label merah">Insertion</span>
-        <code>.putInside(html)<br>.putInsideFirst(html)<br>.putBefore(html)<br>.putAfter(html)<br>.takeOut()</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label orange">Form & Input</span>
-        <code>.getValue() / .setValue()<br>.clearValue() / .focusIt()<br>.checkIfEmpty()<br>.serializeIt()</code>
-      </div>
-      <div class="dsl-item">
-        <span class="dsl-label hijau">Animasi & Scroll</span>
-        <code>.fadeIn() / .fadeOut()<br>.showIt() / .hideIt()<br>.scrollTo() / .scrollDown()<br>.checkIfVisible()</code>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INSTALL STEPS -->
-<section class="install" id="install">
-  <div class="container">
-    <span class="section-eye">Mulai Sekarang</span>
-    <h2 class="section-title">Tiga langkah,<br>langsung jalan.</h2>
-
-    <div class="install-steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <h4>Buat project baru</h4>
-          <code>npx create-kobar nama-project</code>
-          <p>Scaffold otomatis — struktur folder, config routing, semua siap.</p>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <h4>Daftarkan halaman</h4>
-          <code>Kobar.register("beranda", () => { ... })</code>
-          <p>Logic per halaman diisolasi rapi. Tidak ada global yang berantakan.</p>
+    </section>
+
+    <!-- DSL CHEATSHEET -->
+    <section class="dsl" id="dsl">
+      <div class="container">
+        <span class="section-eye">DSL Cheatsheet</span>
+        <h2 class="section-title">Semua yang bisa kamu tulis.</h2>
+        <p class="section-desc">
+          Setiap prefix punya makna. Baca kodenya — kamu langsung tahu apa yang
+          terjadi.
+        </p>
+
+        <div class="dsl-grid">
+          <div class="dsl-item">
+            <span class="dsl-label biru">onThe — Set / Tambah</span>
+            <code
+              >.onTheClassActive()<br />.onTheStyleColorItsRed()<br />.onTheAttrDisabled()<br />.onTheTextHello()<br />.onTheClick(fn)</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label merah">offThe — Hapus</span>
+            <code
+              >.offTheClassActive()<br />.offTheStyleColor()<br />.offTheAttrDisabled()<br />.offTheText()<br />.offTheClick(fn)</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label orange">toggleThe — Bolak-balik</span>
+            <code
+              >.toggleTheClassOpen()<br />.toggleTheClassOpenWithClose()<br />.toggleTheStyleColorItsBlueWithRed()<br />.toggleTheTextOnWithOff()</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label hijau">checkThe — Cek boolean</span>
+            <code
+              >.checkTheClassActive()<br />.checkTheStyleColorItsRed()<br />.checkTheAttrDisabled()<br />.checkTheTextHello()</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label biru">Traversal</span>
+            <code
+              >.goToParent()<br />.goToNext() / .goToPrev()<br />.goToChildren(index?)<br />.goToSiblings(index?)<br />.goToClosest(".modal")</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label merah">Insertion</span>
+            <code
+              >.putInside(html)<br />.putInsideFirst(html)<br />.putBefore(html)<br />.putAfter(html)<br />.takeOut()</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label orange">Form & Input</span>
+            <code
+              >.getValue() / .setValue()<br />.clearValue() / .focusIt()<br />.checkIfEmpty()<br />.serializeIt()</code
+            >
+          </div>
+          <div class="dsl-item">
+            <span class="dsl-label hijau">Animasi & Scroll</span>
+            <code
+              >.fadeIn() / .fadeOut()<br />.showIt() / .hideIt()<br />.scrollTo()
+              / .scrollDown()<br />.checkIfVisible()</code
+            >
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <h4>Manipulasi DOM seperti biasa</h4>
-          <code>Kobar.getElement("#btn").onTheClassActive()</code>
-          <p>Tidak perlu belajar API baru. Baca kodenya — kamu langsung tahu apa yang terjadi.</p>
+    </section>
+
+    <!-- INSTALL STEPS -->
+    <section class="install" id="install">
+      <div class="container">
+        <span class="section-eye">Mulai Sekarang</span>
+        <h2 class="section-title">Tiga langkah,<br />langsung jalan.</h2>
+
+        <div class="install-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Buat project baru</h4>
+              <code>npx create-kobar nama-project</code>
+              <p>
+                Scaffold otomatis — struktur folder, config routing, semua siap.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Daftarkan halaman</h4>
+              <code>Kobar.register("beranda", () => { ... })</code>
+              <p>
+                Logic per halaman diisolasi rapi. Tidak ada global yang
+                berantakan.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Manipulasi DOM seperti biasa</h4>
+              <code>Kobar.getElement("#btn").onTheClassActive()</code>
+              <p>
+                Tidak perlu belajar API baru. Baca kodenya — kamu langsung tahu
+                apa yang terjadi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-cta">
+          <a
+            href="https://github.com/azqilana/kobar"
+            target="_blank"
+            class="btn btn-kuning"
+            >GitHub ↗</a
+          >
+          <a
+            href="https://github.com/azqilana/kobar#readme"
+            target="_blank"
+            class="btn btn-putih"
+            >Dokumentasi</a
+          >
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="install-cta">
-      <a href="https://github.com/azqilana/kobar" target="_blank" class="btn btn-kuning">GitHub ↗</a>
-      <a href="https://github.com/azqilana/kobar#readme" target="_blank" class="btn btn-putih">Dokumentasi</a>
-    </div>
-  </div>
-</section>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <img src="./logo.png" alt="Kobar" />
+        <span class="footer-logo-text">Ko<span>bar</span></span>
+      </div>
+      <p>Dibuat oleh azqilana · GPL-V3</p>
+      <div class="footer-links">
+        <a href="https://github.com/azqilana/kobar" target="_blank">GitHub</a>
+        <a href="https://github.com/azqilana/kobar/releases" target="_blank"
+          >Releases</a
+        >
+        <a href="https://github.com/azqilana/kobar#readme" target="_blank"
+          >Docs</a
+        >
+        <a href="https://azqilana.my.id" target="_blank">azqilana.my.id</a>
+      </div>
+    </footer>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">
-    <img src="./logo.png" alt="Kobar"/>
-    <span class="footer-logo-text">Ko<span>bar</span></span>
-  </div>
-  <p>Dibuat dengan ❤️ oleh azqilana · GPL-V3</p>
-  <div class="footer-links">
-    <a href="https://github.com/azqilana/kobar" target="_blank">GitHub</a>
-    <a href="https://github.com/azqilana/kobar/releases" target="_blank">Releases</a>
-    <a href="https://github.com/azqilana/kobar#readme" target="_blank">Docs</a>
-    <a href="https://azqilana.my.id" target="_blank">azqilana.my.id</a>
-  </div>
-</footer>
+    <!-- TOAST -->
+    <div class="toast" id="toast">✅ Disalin!</div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">✅ Disalin!</div>
-
-<script src="./index.js"></script>
-</body>
+    <script src="./index.js"></script>
+  </body>
 </html>
