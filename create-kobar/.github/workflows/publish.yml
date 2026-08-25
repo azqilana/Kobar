@@ -1,0 +1,45 @@
+name: Build & Publish
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Copy template files
+        run: |
+          mkdir -p templates/default/system
+          mkdir -p templates/default/components
+          mkdir -p templates/default/config
+          mkdir -p templates/default/logic
+          mkdir -p templates/default/page
+          mkdir -p templates/default/assets
+          mkdir -p templates/default/style
+
+          cp -r system/. templates/default/system/
+          cp -r components/. templates/default/components/
+          cp -r config/. templates/default/config/
+          cp -r logic/. templates/default/logic/
+          cp -r page/. templates/default/page/
+          cp -r assets/. templates/default/assets/
+          cp -r style/. templates/default/style/
+          cp _redirects templates/default/_redirects
+          cp index.html templates/default/index.html
+          cp index.js templates/default/index.js
+
+      - name: Publish ke npm
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

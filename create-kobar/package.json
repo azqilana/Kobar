@@ -1,0 +1,19 @@
+{
+  "name": "create-kobar",
+  "version": "0.1.7",
+  "description": "CLI scaffold untuk membuat project Kobar",
+  "type": "module",
+  "bin": {
+    "create-kobar": "./bin/index.js"
+  },
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": ["kobar", "scaffold", "framework", "cli"],
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azqilana/kobar"
+  },
+  "files": ["bin/", "templates/", "README.md", "LICENSE"]
+}
