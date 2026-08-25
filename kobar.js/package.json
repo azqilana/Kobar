@@ -1,0 +1,29 @@
+{
+  "name": "kobar.js",
+  "version": "0.1.0",
+  "description": "DOM DSL ringan — manipulasi DOM seperti kalimat manusia",
+  "author": "azqilana",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/azqilana/kobar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azqilana/kobar.git"
+  },
+  "keywords": ["dom", "dsl", "javascript", "proxy", "observer", "kobar"],
+
+  "main": "./kobar-dom.js",
+  "module": "./kobar-dom.js",
+  "browser": "./kobar-dom.js",
+  "types": "./kobar-dom.d.ts",
+
+  "exports": {
+    ".": "./kobar-dom.js"
+  },
+
+  "files": ["kobar-dom.js", "kobar-dom.d.ts", "README.md"],
+
+  "sideEffects": false,
+  "engines": {
+    "node": ">=14"
+  }
+}
