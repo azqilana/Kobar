@@ -1,0 +1,316 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Kobar CLI
+ *
+ * php kobar make:component NamaComponent
+ * php kobar make:view nama.view
+ * php kobar make:element namaElement
+ * php kobar make:middleware namaMiddleware
+ * php kobar list:components
+ * php kobar list:views
+ * php kobar list:elements
+ * php kobar list:routes
+ * php kobar list:middlewares
+ */
+
+define('KOBAR_BASE', __DIR__);
+
+function clr(string $text, string $color): string {
+    $colors = ['green'=>"\033[32m",'red'=>"\033[31m",'yellow'=>"\033[33m",'cyan'=>"\033[36m",'gray'=>"\033[90m",'bold'=>"\033[1m",'reset'=>"\033[0m"];
+    return ($colors[$color] ?? '') . $text . $colors['reset'];
+}
+
+function success(string $msg): void { echo clr("✓ ", 'green') . $msg . "\n"; }
+function error(string $msg): void   { echo clr("✗ ", 'red')   . $msg . "\n"; }
+function info(string $msg): void    { echo clr("→ ", 'cyan')   . $msg . "\n"; }
+function warn(string $msg): void    { echo clr("! ", 'yellow') . $msg . "\n"; }
+function dim(string $msg): void     { echo clr($msg, 'gray') . "\n"; }
+
+function ensureDir(string $path): void {
+    if (!is_dir($path)) mkdir($path, 0755, true);
+}
+
+function writeFile(string $path, string $content): void {
+    if (file_exists($path)) { warn("File sudah ada: $path — skip."); return; }
+    file_put_contents($path, $content);
+    success("Dibuat: $path");
+}
+
+function templateComponent(string $name): string {
+    return <<<PHP
+<?php
+
+use Kobar\Core\Component;
+use Kobar\Core\Node;
+use Kobar\Core\BuildFactory as build;
+
+/**
+ * Component {$name}
+ *
+ * Pemakaian:
+ *   \$el = component::{$name}(['title' => 'Halo']);
+ *   \$el->children([build::p("Isi")]);
+ *   \$el->style(['background' => '#fff']);
+ */
+class {$name} extends Component {
+
+    public function build(): Node {
+        \$wrapper = build::div([
+            build::h2(\$this->props['title'] ?? '{$name}'),
+            ...\$this->slots,
+        ]);
+
+        \$wrapper->style([
+            'padding'       => '16px',
+            'background'    => '#ffffff',
+            'border-radius' => '8px',
+        ]);
+
+        return \$wrapper;
+    }
+}
+PHP;
+}
+
+function templateView(string $name): string {
+    $title = ucfirst(str_replace(['.', '-', '_'], ' ', $name));
+    return <<<PHP
+<?php
+
+use Kobar\Core\BuildFactory      as build;
+use Kobar\Core\StyleFactory      as style;
+use Kobar\Core\ComponentFactory  as component;
+use Kobar\Core\UseElementFactory as useElement;
+use Kobar\Core\Kobar;
+
+/**
+ * View: {$name}
+ */
+
+style::body(['margin' => '0', 'font-family' => 'system-ui, sans-serif', 'background' => '#f3f4f6']);
+
+\$navbar  = useElement::navbar();
+\$heading = build::h1("{$title}");
+\$heading->style(['padding' => '40px 32px 0', 'max-width' => '800px', 'margin' => '0 auto']);
+\$footer  = useElement::footer();
+
+return view([\$navbar, \$heading, \$footer]);
+PHP;
+}
+
+function templateElement(string $name): string {
+    $title = ucfirst($name);
+    return <<<PHP
+
+
+// ── {$title} ──────────────────────────────────────────────────────────────
+useElement::define('{$name}', function (array \$options = []) {
+    \$el = build::div([build::p(\$options['text'] ?? '{$title}')]);
+    \$el->style(['padding' => '16px']);
+    return \$el;
+});
+PHP;
+}
+
+function templateMiddleware(string $name): string {
+    return <<<PHP
+<?php
+
+use Kobar\Core\MiddlewareFactory as middleware;
+use Kobar\Core\Router;
+
+/**
+ * Middleware: {$name}
+ *
+ * Pemakaian di routes/web.php:
+ *   Router::get('/path', 'view', ['{$name}']);
+ */
+middleware::define('{$name}', function () {
+    // Tulis kondisi di sini
+    // Kalau kondisi tidak terpenuhi, redirect:
+    //   Router::redirect('/login');
+    //
+    // Atau return false untuk stop tanpa redirect:
+    //   return false;
+});
+PHP;
+}
+
+function makeComponent(string $name): void {
+    if (!preg_match('/^[A-Z][a-zA-Z0-9]*$/', $name)) {
+        error("Nama component harus PascalCase. Contoh: php kobar make:component MyCard");
+        return;
+    }
+    ensureDir(KOBAR_BASE . '/components');
+    writeFile(KOBAR_BASE . "/components/{$name}.php", templateComponent($name));
+    info("Pakai di view: component::" . lcfirst($name) . "(['title' => '...'])");
+}
+
+function makeView(string $name): void {
+    if (!preg_match('/^[a-z][a-z0-9._-]*$/', $name)) {
+        error("Nama view harus lowercase. Contoh: php kobar make:view about");
+        return;
+    }
+    $parts    = explode('.', $name);
+    $filename = array_pop($parts) . '.view.php';
+    $subdir   = !empty($parts) ? '/' . implode('/', $parts) : '';
+    $dir      = KOBAR_BASE . '/views' . $subdir;
+    ensureDir($dir);
+    writeFile($dir . '/' . $filename, templateView($name));
+    info("Daftarkan di routes/web.php: Router::get('/{$name}', '{$name}')");
+}
+
+function makeElement(string $name): void {
+    if (!preg_match('/^[a-z][a-zA-Z0-9]*$/', $name)) {
+        error("Nama element harus camelCase. Contoh: php kobar make:element heroSection");
+        return;
+    }
+    $file = KOBAR_BASE . '/layouts/elements.php';
+    ensureDir(KOBAR_BASE . '/layouts');
+
+    if (!file_exists($file)) {
+        $header = <<<PHP
+<?php
+
+use Kobar\Core\BuildFactory      as build;
+use Kobar\Core\StyleFactory      as style;
+use Kobar\Core\UseElementFactory as useElement;
+
+/**
+ * layouts/elements.php — Global elements Kobar
+ */
+
+PHP;
+        file_put_contents($file, $header);
+    }
+
+    $existing = file_get_contents($file);
+    if (str_contains($existing, "useElement::define('{$name}'")) {
+        warn("Element '{$name}' sudah ada — skip."); return;
+    }
+
+    file_put_contents($file, templateElement($name), FILE_APPEND);
+    success("Element '{$name}' ditambahkan ke layouts/elements.php");
+    info("Pakai di view: useElement::{$name}()");
+}
+
+function makeMiddleware(string $name): void {
+    if (!preg_match('/^[a-z][a-zA-Z0-9]*$/', $name)) {
+        error("Nama middleware harus camelCase. Contoh: php kobar make:middleware auth");
+        return;
+    }
+    ensureDir(KOBAR_BASE . '/middlewares');
+    $file = KOBAR_BASE . "/middlewares/{$name}.php";
+    writeFile($file, templateMiddleware($name));
+    info("Pakai di routes: Router::get('/path', 'view', ['{$name}'])");
+}
+
+function listComponents(): void {
+    $dir = KOBAR_BASE . '/components';
+    if (!is_dir($dir)) { warn("Folder components/ belum ada."); return; }
+    $files = glob($dir . '/*.php');
+    if (empty($files)) { warn("Belum ada component."); return; }
+    echo clr("\nComponents:\n", 'bold');
+    foreach ($files as $f) {
+        $name = basename($f, '.php');
+        echo "  " . clr("component::" . lcfirst($name) . "()", 'cyan') . "\n";
+        dim("    → components/{$name}.php");
+    }
+    echo "\n";
+}
+
+function listViews(): void {
+    $dir = KOBAR_BASE . '/views';
+    if (!is_dir($dir)) { warn("Folder views/ belum ada."); return; }
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+    $views = [];
+    foreach ($iterator as $file) {
+        if (str_ends_with($file->getFilename(), '.view.php')) {
+            $rel = str_replace([$dir . '/', '.view.php'], '', $file->getPathname());
+            $views[] = str_replace('/', '.', $rel);
+        }
+    }
+    if (empty($views)) { warn("Belum ada view."); return; }
+    echo clr("\nViews:\n", 'bold');
+    foreach ($views as $v) {
+        echo "  " . clr($v, 'cyan') . "\n";
+        dim("    → views/" . str_replace('.', '/', $v) . ".view.php");
+    }
+    echo "\n";
+}
+
+function listElements(): void {
+    $file = KOBAR_BASE . '/layouts/elements.php';
+    if (!file_exists($file)) { warn("layouts/elements.php belum ada."); return; }
+    preg_match_all("/useElement::define\('([^']+)'/", file_get_contents($file), $matches);
+    $names = $matches[1] ?? [];
+    if (empty($names)) { warn("Belum ada element."); return; }
+    echo clr("\nGlobal Elements:\n", 'bold');
+    foreach ($names as $n) echo "  " . clr("useElement::{$n}()", 'cyan') . "\n";
+    echo "\n";
+}
+
+function listRoutes(): void {
+    $file = KOBAR_BASE . '/routes/web.php';
+    if (!file_exists($file)) { warn("routes/web.php belum ada."); return; }
+    preg_match_all("/Router::get\('([^']+)',\s*'([^']+)'(?:,\s*(\[[^\]]*\]))?\)/", file_get_contents($file), $matches);
+    if (empty($matches[1])) { warn("Belum ada route."); return; }
+    echo clr("\nRoutes:\n", 'bold');
+    $maxLen = max(array_map('strlen', $matches[1]));
+    foreach ($matches[1] as $i => $path) {
+        $mw  = !empty($matches[3][$i]) ? clr(" " . $matches[3][$i], 'yellow') : '';
+        echo "  " . clr("GET", 'green') . "  " . clr(str_pad($path, $maxLen + 2), 'cyan') . clr("→ " . $matches[2][$i], 'gray') . $mw . "\n";
+    }
+    echo "\n";
+}
+
+function listMiddlewares(): void {
+    $dir = KOBAR_BASE . '/middlewares';
+    if (!is_dir($dir)) { warn("Folder middlewares/ belum ada."); return; }
+    $files = glob($dir . '/*.php');
+    if (empty($files)) { warn("Belum ada middleware."); return; }
+    echo clr("\nMiddlewares:\n", 'bold');
+    foreach ($files as $f) {
+        preg_match_all("/middleware::define\('([^']+)'/", file_get_contents($f), $matches);
+        foreach ($matches[1] as $name) {
+            echo "  " . clr("'{$name}'", 'cyan') . "\n";
+            dim("    → middlewares/" . basename($f));
+        }
+    }
+    echo "\n";
+}
+
+function showHelp(): void {
+    echo clr("\n🔥 Kobar CLI\n", 'bold');
+    echo clr("─────────────────────────────────────\n", 'gray');
+    echo clr("Scaffold:\n", 'yellow');
+    echo "  php kobar " . clr("make:component", 'cyan') . " NamaComponent\n";
+    echo "  php kobar " . clr("make:view", 'cyan') . " nama.view\n";
+    echo "  php kobar " . clr("make:element", 'cyan') . " namaElement\n";
+    echo "  php kobar " . clr("make:middleware", 'cyan') . " namaMiddleware\n";
+    echo clr("\nInspect:\n", 'yellow');
+    echo "  php kobar " . clr("list:components", 'cyan') . "\n";
+    echo "  php kobar " . clr("list:views", 'cyan') . "\n";
+    echo "  php kobar " . clr("list:elements", 'cyan') . "\n";
+    echo "  php kobar " . clr("list:routes", 'cyan') . "\n";
+    echo "  php kobar " . clr("list:middlewares", 'cyan') . "\n";
+    echo "\n";
+}
+
+$command = $argv[1] ?? null;
+$arg     = $argv[2] ?? null;
+
+match ($command) {
+    'make:component'  => $arg ? makeComponent($arg)  : error("Nama component diperlukan."),
+    'make:view'       => $arg ? makeView($arg)        : error("Nama view diperlukan."),
+    'make:element'    => $arg ? makeElement($arg)     : error("Nama element diperlukan."),
+    'make:middleware' => $arg ? makeMiddleware($arg)  : error("Nama middleware diperlukan."),
+    'list:components' => listComponents(),
+    'list:views'      => listViews(),
+    'list:elements'   => listElements(),
+    'list:routes'     => listRoutes(),
+    'list:middlewares'=> listMiddlewares(),
+    default           => showHelp(),
+};
